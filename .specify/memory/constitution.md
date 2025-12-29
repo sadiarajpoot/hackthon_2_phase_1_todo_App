@@ -1,55 +1,54 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- SYNC IMPACT REPORT
+Version change: N/A → 1.0.0
+Modified principles: N/A (new constitution)
+Added sections: All sections (new constitution)
+Removed sections: N/A
+Templates requiring updates:
+- .specify/templates/plan-template.md ✅ updated
+- .specify/templates/spec-template.md ✅ updated
+- .specify/templates/tasks-template.md ✅ updated
+- .specify/templates/commands/*.md ✅ reviewed
+- README.md ⚠ pending
+Follow-up TODOs: None
+-->
+
+# Phase I – In-Memory Python Console Todo Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Console-Based Application
+The application must be a console-based Python program with a menu-driven CLI interface. All user interaction occurs through text-based prompts and commands with clear status indicators for task completion.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. In-Memory Storage
+Data must be stored strictly in memory with no files, databases, or external services. Persistence beyond runtime is explicitly forbidden. All task data exists only during the application lifecycle.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Python 3.13+ Technology Constraint
+Python version must be 3.13 or higher with environment and dependency management using UV. No web frameworks, GUI libraries, or third-party task management libraries are permitted.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Spec-Driven Development
+The project must follow Spec-Driven Development methodology. All behavior must originate from written specifications stored in a specs history folder. No implementation is allowed without an approved spec.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Core Feature Completeness
+The application must implement five required core features: Add Task (title, description), View Tasks (ID, title, description, completion status), Update Task (by ID), Delete Task (by ID), and Mark Task Complete/Incomplete.
 
-### [PRINCIPLE_6_NAME]
+### VI. Separation of Concerns
 
+The application must follow clear architecture with separation of concerns between UI, business logic, data model, and storage. Each module has single responsibility with predictable control flow and clear function/variable naming.
 
-[PRINCIPLE__DESCRIPTION]
+## Technology & Architecture Constraints
+The project must use Python 3.13+ with UV for dependency management. No web frameworks, GUI libraries, or third-party task management libraries. The architecture must follow separation of concerns with single responsibility per module, clear naming, and predictable control flow.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Development Methodology & Quality Standards
+Development must follow Spec-Driven Development with all behavior originating from written specifications. Code quality standards include readable and maintainable Python code, meaningful error messages, no duplicated logic, and no hard-coded values where avoidable. All specifications must be versioned and stored in a specs history folder.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## User Interaction Requirements
+The application must provide a menu-driven CLI interface with clear prompts and confirmations. It must handle invalid input gracefully and provide status indicators for task completion. User experience should be intuitive and responsive.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Deliverables Enforcement
+Required deliverables include: constitution file, complete specs history, Python source code under /src, README.md with UV setup and run instructions, and CLAUDE.md documenting Claude Code usage. All deliverables must meet the specified requirements.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution is authoritative and final, superseding all other development practices. All implementation work must strictly comply with these rules and principles. Amendments require explicit documentation of changes, approval process, and migration plan if applicable. All code reviews and pull requests must verify constitution compliance.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-29 | **Last Amended**: 2025-12-29
